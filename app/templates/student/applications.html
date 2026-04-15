@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}My Applications{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3><i class="bi bi-file-earmark-text text-primary"></i> My Applications</h3>
+    <span class="badge bg-secondary fs-6">{{ applications|length }} total</span>
+</div>
+
+{% if applications %}
+<div class="row g-3">
+    {% for a in applications %}
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h6 class="fw-bold mb-0">{{ a.job_title }}</h6>
+                        <small class="text-muted"><i class="bi bi-building"></i> {{ a.company_name }}</small>
+                    </div>
+                    {% if a.status == 'selected' %}
+                        <span class="badge bg-success fs-6">Selected</span>
+                    {% elif a.status == 'shortlisted' %}
+                        <span class="badge bg-info text-dark fs-6">Shortlisted</span>
+                    {% elif a.status == 'rejected' %}
+                        <span class="badge bg-danger fs-6">Rejected</span>
+                    {% else %}
+                        <span class="badge bg-secondary fs-6">Applied</span>
+                    {% endif %}
+                </div>
+                <hr class="my-2">
+                <div class="row small text-muted">
+                    {% if a.location %}
+                    <div class="col-6"><i class="bi bi-geo-alt"></i> {{ a.location }}</div>
+                    {% endif %}
+                    {% if a.package_lpa %}
+                    <div class="col-6"><i class="bi bi-currency-rupee"></i> {{ a.package_lpa }} LPA</div>
+                    {% endif %}
+                    <div class="col-6"><i class="bi bi-calendar-check"></i> Applied: {{ a.application_date[:10] }}</div>
+                    {% if a.drive_date %}
+                    <div class="col-6"><i class="bi bi-calendar-event"></i> Drive: {{ a.drive_date }}</div>
+                    {% endif %}
+                </div>
+                <div class="mt-2">
+                    <span class="badge
+                        {% if a.drive_status == 'approved' %}bg-success
+                        {% elif a.drive_status == 'closed' %}bg-secondary
+                        {% else %}bg-warning text-dark{% endif %}">
+                        Drive: {{ a.drive_status }}
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="text-center py-5 text-muted">
+    <i class="bi bi-file-earmark display-3"></i>
+    <p class="mt-3">You haven't applied to any drives yet.</p>
+    <a href="{{ url_for('student.drives') }}" class="btn btn-primary">Browse Drives</a>
+</div>
+{% endif %}
+{% endblock %}

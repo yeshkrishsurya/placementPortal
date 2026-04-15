@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3><i class="bi bi-person-badge text-primary"></i> Welcome, {{ student.full_name }}</h3>
+</div>
+
+<!-- Stats -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm bg-primary text-white text-center">
+            <div class="card-body py-3">
+                <div class="fs-2 fw-bold">{{ stats.total_drives }}</div>
+                <div class="small">Open Drives</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm bg-info text-white text-center">
+            <div class="card-body py-3">
+                <div class="fs-2 fw-bold">{{ stats.applied }}</div>
+                <div class="small">Applied</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm bg-warning text-center">
+            <div class="card-body py-3">
+                <div class="fs-2 fw-bold">{{ stats.shortlisted }}</div>
+                <div class="small">Shortlisted</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm bg-success text-white text-center">
+            <div class="card-body py-3">
+                <div class="fs-2 fw-bold">{{ stats.selected }}</div>
+                <div class="small">Selected</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Profile Completeness Alert -->
+{% if not student.department or not student.cgpa or not student.phone %}
+<div class="alert alert-warning">
+    <i class="bi bi-exclamation-triangle"></i>
+    Your profile is incomplete.
+    <a href="{{ url_for('student.profile') }}" class="alert-link">Complete your profile</a>
+    to improve your chances.
+</div>
+{% endif %}
+
+<div class="row g-4">
+    <!-- Available Drives -->
+    <div class="col-md-7">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h6 class="mb-0"><i class="bi bi-briefcase text-primary"></i> Open Drives</h6>
+                <a href="{{ url_for('student.drives') }}" class="btn btn-sm btn-outline-secondary">
+                    View All
+                </a>
+            </div>
+            <div class="card-body p-0">
+                {% if drives %}
+                <div class="list-group list-group-flush">
+                    {% for d in drives[:5] %}
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <strong>{{ d.job_title }}</strong>
+                                <div class="small text-muted">
+                                    <i class="bi bi-building"></i> {{ d.company_name }}
+                                    {% if d.location %} &nbsp; <i class="bi bi-geo-alt"></i> {{ d.location }}{% endif %}
+                                    {% if d.package_lpa %} &nbsp; <i class="bi bi-currency-rupee"></i> {{ d.package_lpa }} LPA{% endif %}
+                                </div>
+                                <div class="small text-muted">Deadline: {{ d.application_deadline }}</div>
+                            </div>
+                            <div>
+                                {% if d.applied_id %}
+                                    <span class="badge bg-success">Applied</span>
+                                {% else %}
+                                    <form method="POST"
+                                          action="{{ url_for('student.apply', drive_id=d.id) }}">
+                                        <button class="btn btn-sm btn-primary">Apply</button>
+                                    </form>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-muted text-center py-3 mb-0">No open drives at the moment.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- My Applications -->
+    <div class="col-md-5">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h6 class="mb-0"><i class="bi bi-file-earmark-text text-info"></i> My Applications</h6>
+                <a href="{{ url_for('student.applications') }}"
+                   class="btn btn-sm btn-outline-secondary">View All</a>
+            </div>
+            <div class="card-body p-0">
+                {% if applications %}
+                <div class="list-group list-group-flush">
+                    {% for a in applications[:5] %}
+                    <div class="list-group-item">
+                        <strong class="small">{{ a.job_title }}</strong>
+                        <div class="small text-muted">{{ a.company_name }}</div>
+                        <div>
+                            {% if a.status == 'selected' %}
+                                <span class="badge bg-success">Selected</span>
+                            {% elif a.status == 'shortlisted' %}
+                                <span class="badge bg-info text-dark">Shortlisted</span>
+                            {% elif a.status == 'rejected' %}
+                                <span class="badge bg-danger">Rejected</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Applied</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-muted text-center py-3 mb-0">No applications yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

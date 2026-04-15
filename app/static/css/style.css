@@ -1,0 +1,78 @@
+/* PlacePro Custom Styles */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f6fa;
+}
+
+/* Navbar */
+.navbar-brand {
+    font-size: 1.3rem;
+    letter-spacing: 0.5px;
+}
+
+/* Cards */
+.card {
+    border-radius: 10px;
+    transition: box-shadow 0.2s;
+}
+
+.card:hover {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Tables */
+.table th {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #6c757d;
+}
+
+/* Badges */
+.badge {
+    font-weight: 500;
+    font-size: 0.78rem;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 8px;
+    border: none;
+}
+
+/* Form controls */
+.form-control:focus, .form-select:focus {
+    border-color: #4e73df;
+    box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.15);
+}
+
+/* Footer */
+footer {
+    background: #fff;
+    font-size: 0.85rem;
+}
+
+/* Stats cards */
+.card.bg-primary,
+.card.bg-success,
+.card.bg-info,
+.card.bg-warning {
+    border-radius: 12px;
+}
+
+/* Responsive table */
+.table-responsive {
+    border-radius: 0 0 10px 10px;
+}
+
+/* List group items */
+.list-group-item {
+    border-left: none;
+    border-right: none;
+    padding: 0.85rem 1.25rem;
+}
+
+.list-group-item:first-child {
+    border-top: none;
+}

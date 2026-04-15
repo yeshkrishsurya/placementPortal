@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Company Profile{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-3">
+                <h5 class="mb-0"><i class="bi bi-building-gear me-2"></i>Edit Company Profile</h5>
+            </div>
+            <div class="card-body p-4">
+                <div class="mb-3">
+                    <span class="fw-semibold">{{ company.company_name }}</span>
+                    <span class="ms-2 badge
+                        {% if company.approval_status == 'approved' %}bg-success
+                        {% elif company.approval_status == 'pending' %}bg-warning text-dark
+                        {% else %}bg-danger{% endif %}">
+                        {{ company.approval_status }}
+                    </span>
+                </div>
+                <p class="text-muted small">Email: {{ company.email }} (cannot be changed)</p>
+                <hr>
+                <form method="POST">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label">HR Contact <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" name="hr_contact"
+                                   value="{{ company.hr_contact }}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Website</label>
+                            <input type="url" class="form-control" name="website"
+                                   value="{{ company.website or '' }}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Industry</label>
+                            <select class="form-select" name="industry">
+                                <option value="">-- Select --</option>
+                                {% for ind in ['Information Technology','Finance','Manufacturing',
+                                               'Consulting','Healthcare','E-Commerce','Education','Other'] %}
+                                <option {% if company.industry == ind %}selected{% endif %}>{{ ind }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" name="description" rows="4">{{ company.description or '' }}</textarea>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-save"></i> Save Changes
+                            </button>
+                            <a href="{{ url_for('company.dashboard') }}"
+                               class="btn btn-outline-secondary ms-2">Cancel</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

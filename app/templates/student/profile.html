@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-3">
+                <h5 class="mb-0"><i class="bi bi-person-circle me-2 text-primary"></i>My Profile</h5>
+            </div>
+            <div class="card-body p-4">
+                <p class="text-muted small">Email: {{ student.email }} (cannot be changed)</p>
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label">Full Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" name="full_name"
+                                   value="{{ student.full_name }}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Roll Number</label>
+                            <input type="text" class="form-control" name="roll_number"
+                                   value="{{ student.roll_number or '' }}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Department</label>
+                            <select class="form-select" name="department">
+                                <option value="">-- Select --</option>
+                                {% for dept in ['Computer Science','Information Technology','Electronics',
+                                                'Mechanical','Civil','Electrical','Chemical','Other'] %}
+                                <option {% if student.department == dept %}selected{% endif %}>{{ dept }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">CGPA</label>
+                            <input type="number" step="0.01" min="0" max="10" class="form-control"
+                                   name="cgpa" value="{{ student.cgpa or '' }}">
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" class="form-control" name="phone"
+                                   value="{{ student.phone or '' }}">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Skills</label>
+                            <input type="text" class="form-control" name="skills"
+                                   value="{{ student.skills or '' }}"
+                                   placeholder="e.g. Python, Java, SQL, Machine Learning">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Upload Resume (PDF/DOC/DOCX, max 5MB)</label>
+                            <input type="file" class="form-control" name="resume"
+                                   accept=".pdf,.doc,.docx">
+                            {% if student.resume_path %}
+                            <div class="form-text">
+                                Current:
+                                <a href="{{ url_for('static', filename='uploads/resumes/' + student.resume_path) }}"
+                                   target="_blank">{{ student.resume_path }}</a>
+                                &nbsp; (upload new to replace)
+                            </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-save"></i> Save Profile
+                            </button>
+                            <a href="{{ url_for('student.dashboard') }}"
+                               class="btn btn-outline-secondary ms-2">Cancel</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

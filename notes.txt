@@ -1,0 +1,3 @@
+  - Email: admin@placement.edu                                                                                                                                                                   
+  - Password: admin123                                                                                                                                                                           
+  - Role: select "Admin" on the login page 

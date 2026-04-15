@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}{{ drive.job_title }}{% endblock %}
+{% block content %}
+<div class="mb-3">
+    <a href="{{ url_for('admin.drives') }}" class="btn btn-sm btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i> Back to Drives
+    </a>
+</div>
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h5>{{ drive.job_title }}</h5>
+                <p class="text-muted"><i class="bi bi-building"></i> {{ drive.company_name }}</p>
+                <hr>
+                <p class="small"><strong>Location:</strong> {{ drive.location or '—' }}</p>
+                <p class="small"><strong>Package:</strong>
+                    {% if drive.package_lpa %}{{ drive.package_lpa }} LPA{% else %}—{% endif %}
+                </p>
+                <p class="small"><strong>Deadline:</strong> {{ drive.application_deadline }}</p>
+                <p class="small"><strong>Drive Date:</strong> {{ drive.drive_date or '—' }}</p>
+                <p class="small"><strong>Status:</strong>
+                    {% if drive.status == 'approved' %}
+                        <span class="badge bg-success">Approved</span>
+                    {% elif drive.status == 'pending' %}
+                        <span class="badge bg-warning text-dark">Pending</span>
+                    {% elif drive.status == 'closed' %}
+                        <span class="badge bg-secondary">Closed</span>
+                    {% else %}
+                        <span class="badge bg-danger">Rejected</span>
+                    {% endif %}
+                </p>
+                <hr>
+                <p class="small"><strong>Description:</strong><br>{{ drive.job_description }}</p>
+                <p class="small"><strong>Eligibility:</strong><br>{{ drive.eligibility_criteria }}</p>
+                <div class="d-flex flex-column gap-2 mt-3">
+                    {% if drive.status == 'pending' %}
+                    <form method="POST" action="{{ url_for('admin.approve_drive', drive_id=drive.id) }}">
+                        <button class="btn btn-success btn-sm w-100">Approve Drive</button>
+                    </form>
+                    <form method="POST" action="{{ url_for('admin.reject_drive', drive_id=drive.id) }}">
+                        <button class="btn btn-warning btn-sm w-100">Reject Drive</button>
+                    </form>
+                    {% elif drive.status == 'approved' %}
+                    <form method="POST" action="{{ url_for('admin.close_drive', drive_id=drive.id) }}"
+                          onsubmit="return confirm('Close this drive?')">
+                        <button class="btn btn-secondary btn-sm w-100">Close Drive</button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white">
+                <h6 class="mb-0">Applications ({{ applications|length }})</h6>
+            </div>
+            <div class="card-body p-0">
+                {% if applications %}
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Student</th>
+                                <th>Roll No</th>
+                                <th>Dept</th>
+                                <th>CGPA</th>
+                                <th>Applied On</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for a in applications %}
+                            <tr>
+                                <td>
+                                    <a href="{{ url_for('admin.student_detail', student_id=a.student_id) }}"
+                                       class="text-decoration-none">{{ a.full_name }}</a>
+                                    <div class="small text-muted">{{ a.email }}</div>
+                                </td>
+                                <td>{{ a.roll_number or '—' }}</td>
+                                <td>{{ a.department or '—' }}</td>
+                                <td>{{ a.cgpa or '—' }}</td>
+                                <td><small>{{ a.application_date[:10] }}</small></td>
+                                <td>
+                                    {% if a.status == 'selected' %}
+                                        <span class="badge bg-success">Selected</span>
+                                    {% elif a.status == 'shortlisted' %}
+                                        <span class="badge bg-info text-dark">Shortlisted</span>
+                                    {% elif a.status == 'rejected' %}
+                                        <span class="badge bg-danger">Rejected</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">Applied</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted text-center py-3 mb-0">No applications yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
